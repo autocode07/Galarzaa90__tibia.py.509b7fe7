@@ -1249,6 +1249,7 @@ class AuctionDetails(ListedAuction):
 
     @classmethod
     def parse_page_items(cls, content, entry_class):
+        entries = []
         """Parses the elements of a page in the items, mounts and outfits.
 
         Attributes
@@ -1263,14 +1264,13 @@ class AuctionDetails(ListedAuction):
         -
             The entries contained in the page.
         """
-        parsed_content = parse_tibiacom_content(content, builder='html5lib')
         item_boxes = parsed_content.find_all("div", attrs={"class": "CVIcon"})
-        entries = []
         for item_box in item_boxes:
             item = entry_class._parse_image_box(item_box)
             if item:
                 entries.append(item)
         return entries
+        parsed_content = parse_tibiacom_content(content, builder='html5lib')
 
     def _parse_general_table(self, table):
         """Parses the general information table and assigns its values.
