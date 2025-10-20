@@ -174,8 +174,8 @@ class Highscores(abc.Serializable):
         return highscores
 
     @classmethod
-    def get_url(cls, world=None, category=Category.EXPERIENCE, vocation=VocationFilter.ALL, page=1,
-                battleye_type=None, pvp_types=None):
+    def get_url(cls, world=None, category=Category.EXPERIENCE, vocation=
+        VocationFilter.ALL, page=1, battleye_type=None, pvp_types=None):
         """Gets the Tibia.com URL of the highscores for the given parameters.
 
         Parameters
@@ -196,11 +196,8 @@ class Highscores(abc.Serializable):
         -------
         The URL to the Tibia.com highscores.
         """
-        pvp_types = pvp_types or []
-        pvp_params = [("worldtypes[]", p.value) for p in pvp_types]
-        return get_tibia_url("community", "highscores", *pvp_params, world=world, category=category.value,
-                             profession=vocation.value, currentpage=page,
-                             beprotection=battleye_type.value if battleye_type else None)
+        """TODO: Implement this function"""
+        pass
 
     # region Private methods
     def _parse_entries_table(self, table):

@@ -1570,7 +1570,8 @@ class Familiars(PaginatedSummary):
     entry_class = DisplayFamiliar
 
     def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+        """TODO: Implement this function"""
+        pass
 
     def get_by_id(self, entry_id):
         """Gets an outfit by its familiar id.
@@ -1585,7 +1586,8 @@ class Familiars(PaginatedSummary):
         :class:`DisplayOutfit`
             The outfit matching the id.
         """
-        return next((e for e in self.entries if e.familiar_id == entry_id), None)
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def _parse_table(cls, table):

@@ -308,7 +308,8 @@ class GuildHouse(abc.BaseHouse, abc.Serializable):
         self.type = HouseType.GUILDHALL
 
     def __repr__(self):
-        return "<%s name=%r>" % (self.__class__.__name__, self.name)
+        """TODO: Implement this function"""
+        pass
 
 
 class ListedHouse(abc.BaseHouse, abc.HouseWithId, abc.Serializable):

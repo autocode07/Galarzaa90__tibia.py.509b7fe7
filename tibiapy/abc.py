@@ -252,11 +252,10 @@ class BaseCharacter(metaclass=abc.ABCMeta):
     """
     __slots__ = ("name", )
 
-    def __eq__(self, o: object) -> bool:
+    def __eq__(self, o: object) ->bool:
         """Two characters are considered equal if their names are equal."""
-        if isinstance(o, self.__class__):
-            return self.name.lower() == o.name.lower()
-        return False
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
         return "<{0.__class__.__name__} name={0.name!r}>".format(self,)
@@ -671,7 +670,8 @@ class BaseWorld(metaclass=abc.ABCMeta):
     )
 
     def __repr__(self):
-        return "<{0.__class__.__name__} name={0.name!r} location={0.location!r} pvp_type={0.pvp_type!r}>".format(self)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def url(self):

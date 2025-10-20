@@ -49,7 +49,7 @@ war_score_end_regex = re.compile(r'scored (\d+) kills against')
 war_current_empty = re.compile(r'The guild ([\w\s]+) is currently not')
 
 
-class Guild(abc.BaseGuild, abc.Serializable):
+class Guild(abc.Serializable):
     """
     Represents a Tibia guild.
 
@@ -291,13 +291,8 @@ class Guild(abc.BaseGuild, abc.Serializable):
         info_container: :class:`bs4.Tag`
             The parsed content of the information container.
         """
-        m = founded_regex.search(info_container.text)
-        if m:
-            description = m.group("desc").strip()
-            self.description = description if description else None
-            self.world = m.group("world")
-            self.founded = parse_tibia_date(m.group("date").replace("\xa0", " "))
-            self.active = "currently active" in m.group("status")
+        """TODO: Implement this function"""
+        pass
 
     def _parse_logo(self, parsed_content):
         """
@@ -459,7 +454,8 @@ class GuildWars(abc.Serializable):
         :class:`str`
             The URL to the guild's war page.
         """
-        return Guild.get_url_wars(name)
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def from_content(cls, content):
@@ -475,37 +471,8 @@ class GuildWars(abc.Serializable):
         :class:`GuildWars`
             The guild's war information.
         """
-        try:
-            parsed_content = parse_tibiacom_content(content)
-            table_current, table_history = parsed_content.find_all("div", attrs={"class": "TableContainer"})
-            current_table_content = table_current.find("table", attrs={"class": "TableContent"})
-            current_war = None
-            guild_name = None
-            if current_table_content is not None:
-                for br in current_table_content.find_all("br"):
-                    br.replace_with("\n")
-                current_war = cls._parse_current_war_information(current_table_content.text)
-            else:
-                current_war_text = table_current.text
-                current_war_match = war_current_empty.search(current_war_text)
-                guild_name = current_war_match.group(1)
-
-            history_entries = []
-            history_contents = table_history.find_all("table", attrs={"class": "TableContent"})
-            for history_content in history_contents:
-                for br in history_content.find_all("br"):
-                    br.replace_with("\n")
-                entry = cls._parse_war_history_entry(history_content.text)
-                history_entries.append(entry)
-
-            if current_war:
-                guild_name = current_war.guild_name
-            elif history_entries:
-                guild_name = history_entries[0].guild_name
-
-            return cls(guild_name, current=current_war, history=history_entries)
-        except ValueError as e:
-            raise InvalidContent("content does not belong to the guild wars section", e)
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def _parse_current_war_information(cls, text):
