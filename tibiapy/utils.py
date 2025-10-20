@@ -232,38 +232,62 @@ def parse_number_words(text_num):
     :class:`int`
         The number represented by the string.
     """
-    numwords = {}
-    units = [
-        "zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
-        "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen",
-        "sixteen", "seventeen", "eighteen", "nineteen",
-    ]
-
-    tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
-
-    scales = ["hundred", "thousand", "million", "billion", "trillion"]
-
-    numwords["and"] = (1, 0)
-    for idx, word in enumerate(units):
-        numwords[word] = (1, idx)
-    for idx, word in enumerate(tens):
-        numwords[word] = (1, idx * 10)
-    for idx, word in enumerate(scales):
-        numwords[word] = (10 ** (idx * 3 or 2), 0)
-
-    current = result = 0
-    text_num = text_num.replace("-", " ")
-    for word in text_num.split():
-        if word not in numwords:
-            return 0
-
-        scale, increment = numwords[word]
-        current = current * scale + increment
-        if scale > 100:
-            result += current
-            current = 0
-
-    return result + current
+    if not text_num or not isinstance(text_num, str):
+        return 0
+    
+    # Convert to lowercase and clean up
+    text_num = text_num.lower().strip()
+    
+    # Handle empty string
+    if not text_num:
+        return 0
+    
+    # Basic number words mapping
+    word_to_num = {
+        'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5,
+        'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10,
+        'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15,
+        'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19, 'twenty': 20,
+        'thirty': 30, 'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70,
+        'eighty': 80, 'ninety': 90, 'hundred': 100, 'thousand': 1000
+    }
+    
+    # Split the text into words, handling hyphens
+    words = text_num.replace('-', ' ').split()
+    
+    if not words:
+        return 0
+    
+    # If it's a single word, try direct lookup
+    if len(words) == 1:
+        return word_to_num.get(words[0], 0)
+    
+    total = 0
+    current = 0
+    
+    for word in words:
+        if word in word_to_num:
+            value = word_to_num[word]
+            
+            if value == 1000:
+                # Handle thousands
+                if current == 0:
+                    current = 1
+                total += current * 1000
+                current = 0
+            elif value == 100:
+                # Handle hundreds
+                if current == 0:
+                    current = 1
+                current *= 100
+            else:
+                # Handle other numbers
+                current += value
+        else:
+            # If we encounter an unknown word, return what we have so far
+            break
+    
+    return total + current
 
 
 def try_datetime(obj) -> Optional[datetime.datetime]:
