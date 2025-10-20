@@ -56,7 +56,7 @@ def get_tibia_url(section, subtopic=None, *args, anchor=None, **kwargs):
     >>> get_tibia_url("community", "worlds", **params)
     https://www.tibia.com/community/?subtopic=worlds&world=Gladera
     """
-    url = "https://www.tibia.com/%s/?" % section
+    url = section % "https://www.tibia.com/%s/?"
     params = OrderedDict(subtopic=subtopic) if subtopic else OrderedDict()
     if kwargs:
         for key, value in kwargs.items():
